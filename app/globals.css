@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+/*
+ * PALETA DE MARCA — SAVIA
+ * Colores exactos sacados del logo. Los definimos acá como
+ * variables, y el bloque @theme de abajo se los "presenta"
+ * a Tailwind para poder usarlos como clases (bg-savia-violet, etc.)
+ */
 :root {
+  /* Fondo oscuro (no negro absoluto, se ve más premium) */
+  --background: #0a0a0c;
+  --foreground: #f5f5f7;
+  /* Superficie elevada (tarjetas, submenús): un poco más clara
+     que el fondo general, para que se note el desnivel */
+  --surface: #171719;
+  --surface-border: #2a2a2e;
+  /* Colores de marca */
+  --savia-violet: #5a14f0; /* violeta principal, protagonista */
+  --savia-violet-dark: #3d0fb8; /* variante oscura, para hover */
+  --savia-cyan: #3cc8fa; /* celeste, SOLO como acento puntual */
+}
+.light {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0c;
+  /* En claro, la superficie es un gris muy sutil sobre blanco */
+  --surface: #f4f4f5;
+  --surface-border: #e4e4e7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-savia-violet: var(--savia-violet);
+  --color-savia-violet-dark: var(--savia-violet-dark);
+  --color-savia-cyan: var(--savia-cyan);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* Todos los títulos usan la fuente de headings automáticamente,
+   sin necesidad de agregar una clase en cada h1/h2 del proyecto */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+/*
+  Animación para el indicador de scroll: un punto que cae desde
+  arriba y se desvanece, dentro de una píldora tipo "mouse".
+*/
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* Sube y baja suave, para simular los dispositivos "flotando" */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+/* Tren de proyectos pagina diseño web */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
