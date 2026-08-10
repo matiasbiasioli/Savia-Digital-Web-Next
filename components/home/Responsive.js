@@ -17,9 +17,7 @@ export default function Responsive() {
         <div className="relative h-[420px] md:h-[480px] mt-16">
 
           {/* LAPTOP: el más grande, centrado, atrás */}
-          <div
-            className="absolute left-1/2 -translate-x-1/2 top-0 w-[70%] max-w-2xl animate-[float_5s_ease-in-out_infinite]"
-          >
+          <div className="absolute left-[58%] -translate-x-1/2 top-0 w-[60%] max-w-2xl animate-[float_5s_ease-in-out_infinite]">
             <div className="rounded-t-xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-video">
               <img src="/proyectos/magicbox.png" alt="Vista de un proyecto en laptop" className="w-full h-full object-cover object-top" />
             </div>
@@ -30,7 +28,7 @@ export default function Responsive() {
           {/* TABLET: más chica, a la izquierda, delante de la laptop.
               animationDelay distinto = no se mueven sincronizados */}
           <div
-            className="absolute left-0 bottom-0 w-[32%] max-w-[220px] animate-[float_5s_ease-in-out_infinite]"
+            className="absolute left-[15%] bottom-0 w-[30%] max-w-[220px] animate-[float_5s_ease-in-out_infinite]"
             style={{ animationDelay: "0.7s" }}
           >
             <div className="rounded-2xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-[3/4]">
@@ -40,7 +38,7 @@ export default function Responsive() {
 
           {/* CELULAR: el más chico, a la derecha, adelante de todo */}
           <div
-            className="absolute right-0 bottom-0 w-[20%] max-w-[150px] animate-[float_5s_ease-in-out_infinite]"
+            className="absolute right-[2%] bottom-0 w-[18%] max-w-[150px] animate-[float_5s_ease-in-out_infinite]"
             style={{ animationDelay: "1.4s" }}
           >
             <div className="rounded-3xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-[9/19]">
