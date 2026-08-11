@@ -28,7 +28,7 @@ export default function HeroPortafolio() {
             espacio para que esto se vea bien sin tapar el texto */}
         <div className="hidden xl:block">
           {p1 && (
-            <div className="absolute top-0 right-0 w-80 animate-[float_6s_ease-in-out_infinite]">
+            <div className="absolute top-16 right-20 w-80 animate-[float_6s_ease-in-out_infinite]">
               <BrowserFrame url={new URL(p1.url).hostname} imagen={p1.imagen} alt={p1.nombre} />
               <span className="absolute -top-3 -left-3 text-xs bg-surface border border-surface-border rounded-full px-3 py-1 text-foreground/60">
                 ({p1.categoria})
@@ -37,7 +37,7 @@ export default function HeroPortafolio() {
           )}
           {p2 && (
             <div
-              className="absolute top-48 right-64 w-64 animate-[float_6s_ease-in-out_infinite]"
+              className="absolute top-64 right-64 w-64 animate-[float_6s_ease-in-out_infinite]"
               style={{ animationDelay: "1s" }}
             >
               <BrowserFrame url={new URL(p2.url).hostname} imagen={p2.imagen} alt={p2.nombre} />
@@ -45,7 +45,7 @@ export default function HeroPortafolio() {
           )}
           {p3 && (
             <div
-              className="absolute -bottom-4 right-10 w-56 animate-[float_6s_ease-in-out_infinite]"
+              className="absolute top-40 right-5 w-56 animate-[float_6s_ease-in-out_infinite]"
               style={{ animationDelay: "2s" }}
             >
               <BrowserFrame url={new URL(p3.url).hostname} imagen={p3.imagen} alt={p3.nombre} />

@@ -1,6 +1,7 @@
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 import Footer from "@/components/layout/Footer";
 
@@ -46,13 +47,6 @@ export default function RootLayout({ children }) {
 
               {/*
         SERVICIOS con submenú desplegable.
-
-        "group" en el div padre + "group-hover:" en el hijo es un
-        patrón de Tailwind para mostrar/ocultar algo al hacer hover,
-        SIN escribir JavaScript. 
-        "relative" en el padre + "absolute" en el submenú es lo que
-        permite que el submenú "flote" sobre el resto del contenido
-        sin empujarlo hacia abajo.
       */}
               <div className="relative group">
                 <button className="flex items-center gap-1 hover:text-savia-cyan transition-colors cursor-pointer">
@@ -120,6 +114,7 @@ export default function RootLayout({ children }) {
                 </svg>
                 WhatsApp
               </a>
+              <MobileMenu />
             </div>
           </nav>
         </header>

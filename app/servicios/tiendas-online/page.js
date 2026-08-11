@@ -87,7 +87,7 @@ export default function TiendasOnlinePage() {
             <div className="absolute left-0 top-0 w-[85%]">
               <div className="rounded-t-xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-video">
                 <img
-                  src={proyectosHero[1]?.imagen}
+                  src={proyectosHero[0]?.imagen}
                   alt="Tienda online en escritorio"
                   className="w-full h-full object-cover object-top"
                 />
@@ -111,31 +111,55 @@ export default function TiendasOnlinePage() {
       </section>
 
       {/* ============ TODO LO QUE INCLUYE ============ */}
-<section className="bg-background">
-  <div className="mx-auto max-w-6xl px-4 py-24">
-    <p className="text-sm font-medium text-savia-cyan mb-3 tracking-wide uppercase">
-      Qué incluye
-    </p>
-    <h2 className="text-3xl md:text-4xl font-bold max-w-xl">
-      Todo lo que te llevás con tu tienda
-    </h2>
+      <section className="bg-background overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 py-24 grid md:grid-cols-2 gap-16 items-center">
 
-    {/* 1 columna mobile, 2 en desktop */}
-    <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4">
-      {incluye.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          {/* Check en SVG, mismo criterio que otros íconos del
-              proyecto: escala prolijo, currentColor hereda el
-              color del texto */}
-          <svg className="w-5 h-5 shrink-0 text-savia-cyan mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-          <span className="text-foreground/80">{item}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+          {/* Columna de texto, izquierda */}
+          <div>
+            <p className="text-sm font-medium text-savia-cyan mb-3 tracking-wide uppercase">
+              Qué incluye
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold max-w-md">
+              Todo lo que te llevás con tu tienda
+            </h2>
+            <p className="mt-4 text-foreground/60 max-w-sm">
+              Nada de armar la tienda y quedarte solo con eso: te llevás
+              el paquete completo, listo para vender desde el primer día.
+            </p>
+          </div>
+
+          {/*
+      Columna derecha: la "nota de corcho".
+      "flex justify-center" centra la nota dentro de su columna;
+      le damos aire arriba/abajo con py extra para que el pin y
+      la rotación tengan lugar sin cortarse.
+    */}
+          <div className="flex justify-center py-8">
+            <div
+              className="relative w-full max-w-sm animate-[sway_6s_ease-in-out_infinite]"
+              style={{ transformOrigin: "top center" }}
+            >
+              {/*El pin*/}
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-6 h-6 rounded-full bg-savia-violet border-2 border-white/80 shadow-lg" />
+
+              {/*El "papel"*/}
+              <div className="rotate-[-2deg] bg-[#fdf6e3] text-neutral-800 rounded-sm shadow-2xl p-8 pt-10">
+                <p className="font-semibold text-lg mb-4">Tu tienda incluye:</p>
+                <ul className="space-y-3">
+                  {incluye.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm">
+                      <svg className="w-4 h-4 shrink-0 text-green-700 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ============ VENDER SIN ALQUILAR LA VIDRIERA ============ */}
       <section className="bg-surface">
@@ -155,19 +179,14 @@ export default function TiendasOnlinePage() {
         </div>
       </section>
 
-      {/* ============ VITRINA (marquee) ============ */}
-      <section id="vitrina" className="bg-background">
-        <div className="mx-auto max-w-6xl px-4 pt-24">
-          <p className="text-sm font-medium text-savia-cyan mb-3 tracking-wide uppercase">La vitrina</p>
-          <h2 className="text-3xl md:text-4xl font-bold max-w-2xl">
-            Tiendas nuestras, vendiendo ahora
-          </h2>
-          <p className="mt-4 text-foreground/60 max-w-lg">
-            Cada marco es una tienda real, capturada como está online hoy.
-          </p>
-        </div>
-        <Marquee categoria="Tienda online" />
-      </section>
+
+      {/* ============ GRID DE PROYECTOS ============ */}
+      <GridProyectos
+        categoria="Tienda online"
+        eyebrow="De cerca"
+        titulo="Elegí una y metete adentro"
+        bajada="Pasá el mouse sobre cualquier tienda y recorrela por dentro, como si fueras a comprar."
+      />
 
       {/* ============ LA DIFERENCIA (4 tarjetas) ============ */}
       <section className="bg-surface">
@@ -187,14 +206,6 @@ export default function TiendasOnlinePage() {
           </div>
         </div>
       </section>
-
-      {/* ============ GRID DE PROYECTOS ============ */}
-      <GridProyectos
-        categoria="Tienda online"
-        eyebrow="De cerca"
-        titulo="Elegí una y metete adentro"
-        bajada="Pasá el mouse sobre cualquier tienda y recorrela por dentro, como si fueras a comprar."
-      />
 
       {/* ============ CÓMO TRABAJAMOS ============ */}
       <section className="bg-background">
