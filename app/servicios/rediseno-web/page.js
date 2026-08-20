@@ -10,8 +10,8 @@ export const metadata = {
     description: "Renovamos tu web cuidando tu posicionamiento en Google.",
 };
 
-const ANTES = "/proyectos/saviadigital.png";
-const DESPUES = "/proyectos/rediseno-despues.png";
+const ANTES = "/proyectos/aah2-vieja.png";
+const DESPUES = "/proyectos/aah2.png";
 
 const senales = [
     { numero: "01", titulo: "Se ve mal en el celular", descripcion: "Textos chicos, botones difíciles de tocar. La mayoría de tus visitas entra desde el teléfono — ahí es donde más pesa." },
@@ -87,14 +87,14 @@ export default function RedisenoWebPage() {
                     </div>
 
                     {/* 2 tablets superpuestas, mostrando el sitio nuevo */}
-                    <div className="relative h-[420px] hidden md:block">
-                        <div className="absolute left-0 top-4 w-[60%] max-w-[280px]">
-                            <div className="rounded-2xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-[3/4] shadow-2xl">
-                                <img src={DESPUES} alt="Sitio rediseñado, vista 1" className="w-full h-full object-cover object-top" />
+                    <div className="relative h-105 hidden md:block">
+                        <div className="absolute left-0 top-4 w-[60%] max-w-70">
+                            <div className="rounded-2xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-3/4 shadow-2xl">
+                                <img src={ANTES} alt="Sitio rediseñado, vista 1" className="w-full h-full object-cover object-top" />
                             </div>
                         </div>
-                        <div className="absolute right-0 bottom-0 w-[60%] max-w-[280px]">
-                            <div className="rounded-2xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-[3/4] shadow-2xl">
+                        <div className="absolute right-0 bottom-0 w-[60%] max-w-70">
+                            <div className="rounded-2xl border-4 border-neutral-700 bg-neutral-900 overflow-hidden aspect-3/4 shadow-2xl">
                                 <img src={DESPUES} alt="Sitio rediseñado, vista 2" className="w-full h-full object-cover object-bottom" />
                             </div>
                         </div>

@@ -10,7 +10,9 @@ export async function POST(request) {
     // Usamos Gmail con una "contraseña de aplicación" (no tu
     // contraseña normal — Google la genera aparte, por seguridad).
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.hostinger.com",
+      port: 465,
+      secure: true,
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS,
