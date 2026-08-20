@@ -29,7 +29,7 @@ export default function CTAFinal() {
       </div>
 
       <p className="mt-6 text-sm text-foreground/40 tracking-wide">
-        SAVIADIGITALESTUDIO@GMAIL.COM
+        INFO@SAVIADIGITAL.COM.AR
       </p>
     </section>
   );

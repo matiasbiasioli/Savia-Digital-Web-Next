@@ -7,8 +7,6 @@ export async function POST(request) {
     const { nombre, contacto, mensaje } = await request.json();
 
     // Transporter: la configuración de CÓMO se va a mandar el mail.
-    // Usamos Gmail con una "contraseña de aplicación" (no tu
-    // contraseña normal — Google la genera aparte, por seguridad).
     const transporter = nodemailer.createTransport({
       host: "smtp.hostinger.com",
       port: 465,
